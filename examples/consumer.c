@@ -56,6 +56,10 @@ int main(void) {
             case PL_DECODE_RESYNC:
                 fprintf(stderr, "Discarded an invalid frame; hunting for sync\n");
                 break;
+
+            default:
+                fprintf(stderr, "Unexpected decode result %d\n", (int)result);
+                break;
         }
     }
 

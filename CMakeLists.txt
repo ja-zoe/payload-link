@@ -4,7 +4,9 @@ project(payload_link C)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 
-set(PL_WARN_FLAGS -Wall -Wextra -Wpedantic -pedantic-errors)
+# -Wswitch-default matches the cFS builds that embed this library;
+# -Wswitch-enum still flags a state left out of a switch that has a default.
+set(PL_WARN_FLAGS -Wall -Wextra -Wpedantic -pedantic-errors -Wswitch-default -Wswitch-enum)
 
 add_library(payload_link STATIC
     src/crc16.c

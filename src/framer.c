@@ -259,6 +259,10 @@ plframer_decode_result_t plframer_decoder_feed(plframer_decoder_t *decoder,
             }
             plframer_hunt_sync(decoder);
             return PLFRAMER_DECODE_OK;
+
+        default:
+            /* Only a corrupted decoder state gets here; start over. */
+            break;
     }
 
     plframer_hunt_sync(decoder);
